@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "complejos": {
+      "{complejoId}": {
+        ".read": true,
+        ".write": "root.child('users').child(request.auth.uid).child('rol').val == 'admin'",
+        "canchas": {
+          "{canchaId}": {
+            ".read": true,
+            ".write": "root.child('users').child(request.auth.uid).child('rol').val == 'admin'"
+          }
+        }
+      }
+    },
+    "reservas": {
+      "{reservaId}": {
+        ".read": "root.child('users').child(request.auth.uid).exists()",
+        ".write": "root.child('users').child(request.auth.uid).exists()"
+      }
+    },
+    "users": {
+      "{userId}": {
+        ".read": "request.auth.uid == {userId}",
+        ".write": "request.auth.uid == {userId}"
+      }
+    },
+    "partidos": {
+      "{partidoId}": {
+        ".read": true,
+        ".write": "root.child('users').child(request.auth.uid).exists()"
+      }
+    }
+  }
+}
